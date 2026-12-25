@@ -1,0 +1,32 @@
+Only In Dream — beta v27, 2026-12-23
+Duplicate of iPhone Playtest v26; previous projects, original GLBs and archives preserved.
+
+NEW IN V27
+- Physical-looking hinged flat door and residential street entrance. Walking contact or E operates them; delayed latch, damped angular motion, angle/speed limits, persistent oriented collision and obstruction-aware closing.
+- Left-hand turn on leaving flat 4A; opposite flat 4B; two flights of nine 17-cm steps, handrails, bottom landing and two vertically stacked metal mailboxes.
+- Both protagonists follow the path on stairs, with slower stair movement, denser follow trail and foot-ground sampling on both horizontal axes.
+- Reversible home/street passage retains story state. The existing street geometry can be seen through the lower entrance with depth; street backdrop is restricted to the lower landing.
+- Stair footfalls use the existing stone profile. Ground/door lintels now retain their bottom heights, so an overhead lintel does not block a person at floor level.
+- Door-specific camera collision uses the rotated leaf; close clearance and immediate portal camera resampling reduce door-panel occlusion.
+- Door tuning is in door-hinge-v27.js: latchDelay, maxAngle, maxSpeed, stiffness, damping and closeDelay. No new physics engine, worker, download or paid asset.
+
+VALIDATION
+- Targeted Node checks passed for hinge anticipation, angle/speed limits, blocking and both push directions, occupied closing, tight-contact opening, leaf edge contact, stair heights/boundaries, reversible passage coordinates and actual doorway/lintel collision.
+- Existing affected story interaction checks passed: candy, paired restaurant order/service, traversal, minibus, funeral sequence and guest registration.
+- Firefox local visual review: flat door opens, first and second stair flights walkable; full automatic-input route used the live player controller (no movement teleports after initial test setup) from flat through both flights to street with companion; reverse street entrance reached home lower landing. Short recent-gameplay readout: 60 FPS.
+- Preview closed and its only local server stopped. No full build, full suite, file watcher or parallel job.
+- Final door-camera minimum-clearance adjustment was syntax checked after visual route review; its portal view still needs a physical iPhone pass.
+
+LIMITATIONS / NEXT WORK
+- This is a procedural beta, not GTA's proprietary physics, Euphoria, or a scanned building. Hand/finger contact, stairs/landing art and door audio need further polish.
+- The mother's existing arm/bag mesh artifacts and some protagonist/NPC animation remain visible. This update does not claim these old visual issues are solved.
+- Tang-lau wall materials and two postboxes are an initial approximation; exact film house/street architecture and physical iPhone Safari performance are not verified.
+- The street-facing direction is provisionally Long Wai to the right and casket shop to the left. User clarification of the transcribed word '觀塘' is pending.
+- Taxi pickup/dropoff, the public city bus, Long Wai workshop shutter, longer street and more realistic vehicle assets remain future work.
+- See RELEASE-NOTES-v26.txt for inherited scene, restaurant, candy, film minibus, mourning clothes, quiet grief and window-depth work and limitations.
+
+SOURCES / LICENSES
+New door/stair geometry and textures reuse the project's procedural code and existing licensed material library. No new third-party art or Meshy credit was used.
+Hinge engineering reference (concept only; Rapier is not installed): https://rapier.rs/docs/user_guides/javascript/joints/
+GTA IV door/awareness reference (reported behavior, not source code): https://rockstarwatch.net/news/237/IGN-looks-at-the-new-physics-and-animation-in-IV/index.html
+Other inherited assets retain their existing notices and sources in v26 notes and source files.

@@ -1,0 +1,13 @@
+Only In Dream — Beta v31
+
+Desktop cheat: press the Backquote / ~ key, enter Wahkin98 and press Enter. Repeat to restore Mum. Case-insensitive; excluded on phones and tablets. During an action or cutscene the swap waits for a safe moment. The cheat uses Mum’s story slot, position and inventory; Lok Yee remains the companion. Existing story dialogue and film audio remain unchanged. Wah Kin loads on demand; no additional Meshy credits used.
+
+Includes v28 startup streaming and preserved full-resolution textures, v29 bottom subtitles and adaptive input, and v30 guest-only bow / family-thanks flow. The protagonists wait at the family position, return the arriving guest’s bow once, then continue to candle, grief scene and funeral packet. Fixed the chair obstruction that could prevent the grief approach and block packet progression.
+
+Validation: Firefox native UI verified desktop cheat activation, moving as Wah Kin and restoration to Mum; guest readiness and family thanks; candle ignition followed by packet objective and actual packet pickup (QA repositioned to the counter). Local first-playable readout 1.53 seconds; Mum normal and roughness maps restored. Earlier short normal gameplay review measured 60 FPS. Physical iPhone Safari, remote network loading and sustained FPS are not yet measured for this version.
+
+Targeted checks passed: cheat state/input, real alternate skeleton and run retargeting, avatar prop attachment, family flow for either protagonist, hall routes/colliders, candy/restaurant/story interactions and adaptive input.
+
+Known visual work remains: Mum’s arm/bag and funeral costume geometry, natural walking polish, Wah Kin’s finger grip appearance, vehicle shapes and some camera occlusion. This beta does not claim these art issues are fully resolved.
+
+Local QA page, checks and server code are excluded from the upload. Prior versions are preserved.

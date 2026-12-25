@@ -1,0 +1,25 @@
+Only In Dream — Beta v26
+
+Changes in this test build
+- Candy can be accepted by the active character from nearby approach directions. No fixed reset position. Bounded, eased turning; the shopkeeper offers first; Lok Yee hesitates longer than Mum. Items attach to the visible palm.
+- Mum's resting arm uses a close elbow/handle pose. Bag movement is bounded. Head and foot orientation calibration has been corrected. Further cloth/hand intersection review is still needed across every animation.
+- Noodle shop: two main characters sit at the same table. The waiter approaches and offers three dishes. The companion orders the same meal. The kitchen cooks and serves each dish. Staff/customer/player contacts wait or separate rather than walking through one another. The waiter displays a warning if blocked.
+- Funeral hall: seated mourners, registration desk, and one arriving guest who registers and walks to a reserved seat. Three individual B-key bows are followed by a B-key family-thanks bow. The family-thanks cue is an excerpt from the supplied film at about 05:25–05:28.
+- A short, subtle 3D seated grief scene follows the candle interaction. It uses Lok Yee's current model, dark formal clothes and small breathing/head/tear motions; it is not video playback or a full facial performance capture.
+- Initial film-inspired mourning wardrobe: Mum's white hood/shoulder cloth and ochre bib; Lok Yee's dark formal outfit and white waist tie. These are a first procedural clothing pass, not an exact costume reconstruction.
+- White high-roof 16-seat minibus replaces the previous van during the uphill sequence. Existing Mum/Lok Yee models are seated inside; the active build also includes a driver. This vehicle is a procedural prototype guided by the film exterior, not an exact scanned vehicle.
+- Home windows have actual apertures with foreground rails and multiple 3D building layers outside. Camera motion creates parallax. Window-sill flower vases follow the supplied film frame.
+- v25 additions included: Wah Kin supporting character with 毅進社 shirt, compact phone-camera controls and a bounded ledge-climb prototype.
+
+Validation
+Targeted local tests cover four candy approach angles and delay differences, paired restaurant orders/cooking/service/contact cleanup, story progression through bows/thanks/candle/grief/home, minibus seating/model restoration, ledge support/headroom rejection, and guest registration/seating.
+Firefox visual review performed. Physical iPhone Safari validation and extended traffic/cloth regression remain pending.
+
+Sources for new content
+- Supplied film: costume/vehicle/window/vase/grief references and a short family-thanks audio excerpt.
+- Existing approved Meshy Mum/Lok Yee/Wah Kin assets; source models preserved.
+- New vehicle, clothing panels, house city layers and small props: procedural code in this project.
+- Existing Three.js r170/GLTFLoader/BufferGeometryUtils retain their MIT notices.
+
+Still pending from the wider request list
+Exact vehicle/costume polish; more expressive facial rigging; public-road Transmac bus; taxi pickups/dropoffs; Long Wai shutter/workshop/street extension; diagonal scooter parking and additional traffic-model upgrades.

@@ -1,0 +1,3 @@
+v30 LOCAL CANDIDATE, not published.
+User confirmed: only the guest bows; Mum and Lok Yee give family thanks from their family position. Removed the protagonist portrait/three-bow story phases. Hall enters at family thanks, with both protagonists placed on the right-hand family side regardless of selected character. The bow action stays unavailable until the actual guest has registered, bowed and approached. Waiting does not lock movement. B / touch performs one family-thanks action, followed by candle, grief and funeral packet progression.
+Tests: check-family-v30.cjs passed for both selectable protagonists; no bowTogether phase, readiness gate, candle and packet advance to home. Includes all unverified v28/v29 changes; public build remains v27.

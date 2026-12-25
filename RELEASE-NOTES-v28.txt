@@ -1,0 +1,28 @@
+Only In Dream — v28 LOCAL CANDIDATE (not published / visual verification incomplete)
+2026-12-23. Duplicated from v27; original versions and source models preserved.
+
+REQUESTED FIXES
+1. Wah Kin's carton now belongs to the visible LeftHand bone, with a calibrated palm socket, a fixed grip orientation and curled fingers. Wrist IK targets the socket, not a detached world-space carton. Sipping targets the straw tip at the mouth and keeps a bent elbow. Walking, random sips, sweat gesture and original shirt lettering remain.
+2. Startup manifest reduced from 17,026,065 to 2,251,211 bytes. 47 embedded image/audio resources were externalized byte-for-byte; audio is fetched as needed. Lok Yee, Wah Kin and Sienta textures use lossless WebP only where decoded RGBA hashes exactly match and the encoding is smaller. Geometry, bones and resolution remain intact.
+3. Mum's 12,408,120-byte GLB is streamed as a 5,295,960-byte playable core with the same geometry and full-resolution albedo. Her original normal and ORM images are applied afterwards, not downsampled or discarded. Wah Kin, the green car and minibus prewarm follow the first playable frame, sequentially. A failed optional stage does not prevent subsequent optional stages from loading.
+4. Startup stages and real model download MB are shown; pause settings retain a locally measured First playable time. No telemetry is transmitted. No claimed startup time has been measured yet on the user's iPhone.
+5. Forward jump retains momentum. Tunable walk/run lift and forward speeds are in jump-v28.js. Actual simulation results on level ground: walk 1.21 m, run 1.95 m; a 0.34-m lower landing extends the walk leap to 1.38 m. Stationary jump remains possible; air steering preserves horizontal speed.
+6. Stair step-height restrictions apply to grounded walking, not airborne horizontal movement. Jump animation uses a leading leg and trailing leg instead of tucking both legs forwards.
+7. Static ledges work in home and street zones, including rotated colliders. Rising jumps can catch a reachable edge. Hands engage before the pull-over; the landing top remains a support surface. Low headroom, moving traffic, doors and narrow scooter seats are excluded from climbing. Companion trail samples are grounded rather than left suspended in midair.
+
+TARGETED VALIDATION
+- Changed script syntax and references: passed.
+- 47 externalized resources: byte-identical to the originals.
+- All model geometry/accessor bytes and skeleton nodes: retained.
+- Converted textures: decoded RGBA hash comparison passed; conversions that grew or failed equality were rejected.
+- Actual Wah Kin bone hierarchy, 40 simulated seconds: carton socket separation 0 m; straw reaches mouth.
+- Jump ranges, lower landing, stationary jump, steering: passed.
+- Static/rotated climb, hands before pull, headroom, top-surface support, unsafe objects: passed.
+- Actual stair movement function: grounded step cap retained; airborne movement clears multiple risers.
+
+VERIFICATION BLOCKER
+Firefox local review reached 'Preparing characters…'. The next accessibility read was NOT executed because automatic approval review hit the usage limit (reset message: 5:04 PM). No workaround was used. Therefore actual first-playable timing, full material streaming, visible grip/finger alignment, final jump/climb visuals and iPhone behavior remain unverified. The local server was stopped. The preview tab could not be closed by the blocked UI tools; user was asked to close it.
+The public itch build remains v27. This v28 ZIP is a local candidate, not a verified release.
+
+No Meshy credits, new third-party art or external service were used in this round.
+Inherited art/model limitations and unfinished work remain as described in v26/v27 notes, including Mum arm/bag clipping and wider visual/traffic polish.

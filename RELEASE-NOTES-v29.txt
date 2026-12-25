@@ -1,0 +1,22 @@
+Only In Dream — v29 LOCAL CANDIDATE, not published
+2026-12-23. Duplicated from v28. Public itch build remains v27.
+
+CURRENT CHANGES
+- Adaptive input is initialized on the title screen: keyboard/mouse instructions and shortcuts on computer, touch stick/run/jump controls after touch or pen input. Same browser game and URL; no iPhone-only restriction. Keyboard restores keyboard UI on hybrid devices.
+- Ordinary spoken dialogue is presented at the bottom as subtitles, with compact answer controls. The player can walk and turn the camera during ordinary dialogue and choices. Handovers/bows still own the character animation briefly; their camera remains user controlled. The dedicated quiet-grief cinematic can be released immediately by dragging or arrow input.
+- Restaurant overhead speech sprites were removed. Nearby staff/customer speech and excuse-me lines use a deduplicated bottom subtitle feed. Story dialogue takes priority; the phone messaging app's intentional chat bubbles are retained.
+- Wake progression bug identified against the actual hall collision geometry: the former quiet-grief approach (-2.43,-2.54) overlapped the front chair's collider. It prevented the post-candle animation from starting, leaving the story waiting before the funeral packet. The approach is now (-2.43,-2.39). Optional grief staging failure also has a progression fallback so a lit candle cannot permanently block the packet phase.
+- The candle and packet interactions now target reachable front-of-table positions. The unlit candle was moved slightly towards the altar's front; reach height accounts for Lok Yee. Objectives and interaction labels explain where to go. The packet is visible on the counter throughout the wake until collected.
+- The fixed extra visitor occupying the family position was removed. The two main characters move to the right-hand family positions for thanks. A single arriving guest registers, walks to the portrait, bows, waits facing the family, receives/returns the thanks, then takes a seat. The action waits for the actual guest to arrive.
+- Existing protagonist three-bow sequence is retained pending user clarification: whether to retain it before guest/family thanks or use only guest bow + family thanks. This does not block the independent candle/UI fixes.
+
+TARGETED CHECKS
+- Actual room geometry/colliders: former chair obstruction reproduced; candle, revised grief approach, packet and family destinations are walkable and routable.
+- Both protagonist paths through candle > grief > packet completed using the actual motion, collision and route functions.
+- Guest registers, bows to portrait, waits for family and eventually sits; actor count confirms no extra fixed visitor.
+- Candy/restaurant/story regression checks passed; restaurant captions are emitted through the new bottom-feed callback.
+- Input tests passed for mouse, keyboard, touch, pen and media changes; subtitle priority and repeated-line suppression passed.
+
+LIMITATIONS
+No browser visual review or publication has been performed for v29. The previous automatic approval review failed on usage limit and showed a 5:04 PM retry time; it was not bypassed. v28 startup timing, visible grip alignment, final jumps/climbs and iPhone Safari layout still need visual review, as do these new subtitle layouts.
+No new server, watcher, parallel job, external asset or paid credit was started/used in this round. See v28 notes for inherited startup/grip/jump changes; v26/v27 notes for other known visual issues, including Mum's clothing/bag mesh artifacts.
