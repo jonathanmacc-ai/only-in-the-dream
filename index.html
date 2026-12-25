@@ -765,7 +765,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     <div class="cover-inner">
       <p class="district">夢醒時該接受</p>
       <h1 id="title">Only In<br>Dream<span>.</span></h1>
-      <p class="beta-version">BETA v94</p>
+      <p class="beta-version">BETA v96</p>
       <button id="start" type="button" class="primary" disabled>Begin story</button>
       <button id="resume-dream" type="button" class="secondary" hidden>Resume at the dream</button>
       <p class="desktop-controls"><kbd>W A S D</kbd> Move <span>·</span> <kbd>Mouse drag</kbd> Look <span>·</span> <kbd>E</kbd> Interact <span>·</span> <kbd>Q</kbd> Switch <span>·</span> <kbd>I</kbd> Bag <span>·</span> <kbd>Shift</kbd> Run <span>·</span> <kbd>Space</kbd> Jump <span>·</span> <kbd>F</kbd> Phone</p>
@@ -8573,6 +8573,12 @@ async function runGame(THREE, assets, resumeDream, audioContext, showFailure) {
     const x=position.x+dx;
     const z=position.z+dz;
     if(zone===home&&!airborne){const a=homeAccess.floor(position.x,position.z,position.y),b=homeAccess.floor(x,z,position.y);if(a!==null&&b!==null&&Math.abs(a-b)>.245)return;}
+    // Changing character beside a wall can leave a wider body touching it, and every step would
+    // then be refused. Let that body move at the width it has room for until it is clear.
+    if(!isWalkable(position.x,position.z,radius,position.y,airborne)){
+      const room=[.85,.7,.5].find(part=>isWalkable(position.x,position.z,radius*part,position.y,airborne));
+      if(room)radius*=room;
+    }
     if (isWalkable(x,z,radius,position.y,airborne)) {
       position.x=x;
       position.z=z;
@@ -8619,12 +8625,15 @@ async function runGame(THREE, assets, resumeDream, audioContext, showFailure) {
     });
   }
 
+  // The stair landing and the entrance are one person wide. If the companion holds the player up
+  // there for half a second, let the two pass through each other for a moment.
+  let heldUp=0,letPass=0;
   function walkWithPedestrians(actor,dx,dz,delta,canPush) {
     const position=actor.root.position;
     const radius=limits(actor).radius;
     const otherPartyMember=actor===player ? companion : player;
     const partyBody=partyBodies.get(otherPartyMember);
-    const targets=zone===street ? [...walkers,partyBody] : [partyBody];
+    const targets=[...(zone===street?walkers:[]),...(letPass>0?[]:[partyBody])];
     const steps=Math.max(1,Math.ceil(Math.hypot(dx,dz)/0.065));
     const stepX=dx/steps;
     const stepZ=dz/steps;
@@ -9659,6 +9668,10 @@ async function runGame(THREE, assets, resumeDream, audioContext, showFailure) {
       if(jumpTime===null && (position.y-groundHeight<.12 || player.onStairs&&position.y-groundHeight<.245))position.y=THREE.MathUtils.damp(position.y,groundHeight,23,delta);
       player.supportFloor=groundHeight;
       const moved = Math.hypot(position.x - lastX, position.z - lastZ);
+      letPass=Math.max(0,letPass-delta);
+      const besideCompanion=companion.root.visible&&position.distanceTo(companion.root.position)<.8;
+      heldUp=walking&&besideCompanion&&moved<maxSpeed*delta*.3?heldUp+delta:0;
+      if(heldUp>.5){heldUp=0;letPass=1.5;}
       if (moved>.001) rotateTo(player.root,Math.atan2(position.x-lastX,position.z-lastZ),delta,9);
       if(touchWalk&&jumpTime===null&&moved>delta*.15)followWalk(delta,milliseconds);
       else walkTime=0;
@@ -9817,6 +9830,19 @@ async function runGame(THREE, assets, resumeDream, audioContext, showFailure) {
     const expected={shop:street,hall,cemetery}[story.scene()]??home;exploringAway=zone!==expected;
     if(leaving){homeAccess.exterior.setAngle(homeAccess.exit.angle);setAmbience('street');}
     else {homeAccess.exit.setAngle(homeAccess.exterior.angle);home.setMood(story.scene()==='shop'?'morning':story.scene());setAmbience(['dream','morning'].includes(story.scene())?story.scene():'night');}
+    // The two sides of the door are not the same shape. Someone who lands touching a wall could
+    // never take another step, and would block the entrance.
+    for(const actor of [player,companion]){
+      const at=actor.root.position,other=actor===player?null:player.root.position,radius=limits(actor).radius+.01;
+      const clear=(x,z)=>isWalkable(x,z,radius,at.y)&&(!other||Math.hypot(x-other.x,z-other.z)>.43);
+      // Between the door and the planter there is room for one. Wait beside the door, clear of its swing.
+      if(leaving&&other&&at.z>other.z-.1){at.x=homeAccess.entryX-.75;at.z=1.7;}
+      if(clear(at.x,at.z))continue;
+      search:for(let reach=.05;reach<=1.2;reach+=.05)for(let i=0;i<16;i++){
+        const x=at.x+Math.cos(i*Math.PI/8)*reach,z=at.z+Math.sin(i*Math.PI/8)*reach;
+        if(clear(x,z)){at.x=x;at.z=z;break search;}
+      }
+    }
     trail.splice(0,trail.length,companion.root.position.clone(),player.root.position.clone());
     placeCamera(0,true);
     showToast(leaving?'已落街 · 龍威方向在右邊':'唐樓樓梯 · 信箱旁上樓');

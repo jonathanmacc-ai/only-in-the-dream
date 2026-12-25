@@ -40,7 +40,8 @@ function DreamDoorHingeV27(T,parent,colliders,options={}) {
     hold=Math.max(0,hold-dt);latch=Math.max(0,latch-dt);if(hold===0)target=0;
     if(latch===0){velocity+=((target-angle)*tune.stiffness-velocity*tune.damping)*dt;velocity=T.MathUtils.clamp(velocity,-tune.maxSpeed,tune.maxSpeed);
       const next=T.MathUtils.clamp(angle+velocity*dt,-tune.maxAngle,tune.maxAngle);
-      if(blocked(next,actors)){velocity=0;if(target===0)hold=1;}else if(Math.abs(next-angle)>1e-6){angle=next;sync();
+      // A closing door that meets someone opens again, so it cannot pin them against a wall.
+      if(blocked(next,actors)){velocity=0;if(target===0&&Math.abs(angle)>.2){target=Math.sign(angle)*tune.maxAngle;hold=tune.closeDelay;}else if(target===0)hold=1;}else if(Math.abs(next-angle)>1e-6){angle=next;sync();
         if(Math.abs(angle)<.035)openingHeard=false;
         if(!openingHeard&&target!==0&&Math.abs(angle)>.055){openingHeard=true;tune.onOpening?.(hinge.position);}}
     }
